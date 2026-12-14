@@ -1,9 +1,27 @@
-from fastapi import FastAPI
+from decimal import Decimal
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 from sqlalchemy import text
 
 from database import engine
 
 app = FastAPI()
+
+
+PRODUCT_QUERY = """
+    SELECT p.id, b.name AS brand, l.name, l.shade, p.price
+    FROM products p
+    JOIN brands b ON b.id = p.brand_id
+    JOIN lipsticks l ON l.product_id = p.id
+"""
+
+class LipstickIn(BaseModel):
+    name: str = Field(min_length=1)
+    shade: str = Field(min_length=1)
+    price: Decimal = Field(ge=0)
+    brand_id: int
+    category_id: int
 
 @app.get("/")
 def hello():
@@ -22,3 +40,43 @@ def list_products():
         rows = connection.execute(query).mappings().all()
 
     return [dict(row) for row in rows]
+
+@app.get("/products/{product_id}")
+def get_product(product_id: int):
+    query = text(PRODUCT_QUERY + " WHERE p.id = :id")
+
+    with engine.connect() as connection:
+        # from dictionary - protects from SQL injection
+        row = connection.execute(query, {"id" : product_id}).mappings().first()
+
+    if row is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    return dict(row)
+
+@app.post("/products", status_code=201)
+def add_product(lipstick: LipstickIn):
+    with engine.begin() as connection:
+        product_id = connection.execute(
+            text("""
+                INSERT INTO products (price, brand_id, category_id)
+                VALUES (:price, :brand_id, :category_id)
+                RETURNING id
+            """),
+            {
+                "price": lipstick.price,
+                "brand_id": lipstick.brand_id,
+                "category_id": lipstick.category_id,
+            },
+        ).scalar_one()
+
+        connection.execute(
+            text("""
+                INSERT INTO lipsticks (name, shade, product_id)
+                VALUES (:name, :shade, :product_id)
+            """),
+            {"name": lipstick.name, "shade": lipstick.shade, "product_id": product_id},
+
+        )
+    
+    return get_product(product_id)
