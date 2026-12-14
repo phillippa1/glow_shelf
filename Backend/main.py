@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from sqlalchemy import engine
+from sqlalchemy import text
 
 from database import engine
 

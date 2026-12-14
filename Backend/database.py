@@ -5,4 +5,4 @@ from sqlalchemy import create_engine
 
 load_dotenv()
 
-engine = create_engine(os.environ["DATABSE_URL"])
+engine = create_engine(os.environ["DATABASE_URL"])
