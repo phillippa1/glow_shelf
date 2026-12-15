@@ -80,3 +80,34 @@ def add_product(lipstick: LipstickIn):
         )
     
     return get_product(product_id)
+
+@app.put("/products/{product_id}")
+def update_product(product_id: int, lipstick: LipstickIn):
+    with engine.begin() as connection:
+        result = connection.exeute(
+            text("""
+                UPDATE products
+                SET price =:price, brand_id = brand_id, category_id = :category_id
+                WHERE id = :id
+            """),
+            {
+                "price" : lipstick.price,
+                "brand_id" : lipstick.brand_id,
+                "category_id" : lipstick.category_id,
+                "id" : product_id,
+            },
+        )
+
+        if result.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Product not found")
+
+        connection.execute(
+            text("""
+                UPDATE lipsticks
+                SET name = :name, shade = :shade
+                WHERE product_id = :id
+            """),
+            {"name": lipstick.name, "shade" : lipstick.shade, "id" : product_id}
+        )
+
+    return get_product(product_id)
