@@ -135,7 +135,21 @@ def list_brands():
         FROM brands b
         ORDER BY b.name
     """)
-    
+
+    with engine.connect() as connection:
+        rows = connection.execute(query).mappings().all()
+
+    return [dict(row) for row in rows]
+
+# build get categories
+@app.get("/categories")
+def list_categories():
+    query = text("""
+        SELECT c.id, c.name AS category
+        FROM categories c
+        ORDER BY c.name
+    """)
+
     with engine.connect() as connection:
         rows = connection.execute(query).mappings().all()
 
