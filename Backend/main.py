@@ -111,3 +111,32 @@ def update_product(product_id: int, lipstick: LipstickIn):
         )
 
     return get_product(product_id)
+
+@app.delete("/products/{product_id}", status_code= 204)
+def delete_product(product_id: int):
+    with engine.begin() as connection:
+        connection.execute(
+            text("DELETE FROM lipsticks WHERE product_id = :id"),
+            {"id": product_id},
+        )
+        result = connection.execute(
+            text("DELETE FROM products WHERE id - :id"),
+            {"id": product_id},
+        )
+
+        if result.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Product not found")
+
+
+@app.get("/brands")
+def list_brands():
+    query = text("""
+        SELECT b.id, b.name AS brand
+        FROM brands b
+        ORDER BY b.name
+    """)
+    
+    with engine.connect() as connection:
+        rows = connection.execute(query).mappings().all()
+
+    return [dict(row) for row in rows]
