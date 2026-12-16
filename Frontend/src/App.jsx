@@ -12,6 +12,7 @@ function App() {
   return(
     <div>
       <h1>Glow Shelf</h1>
+      <LipstickCard/>
     </div>
   )
 }
