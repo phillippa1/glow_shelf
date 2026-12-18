@@ -5,6 +5,7 @@ function AddLipstickForm( {onAdd} ) {
     const [shade, setShade] = useState("");
     const [price, setPrice] = useState("");
     const [brandId, setBrandId] = useState("");
+    const [error, setError] = useState("");
 
     const [brands, setBrands] = useState([]);
     useEffect(() => {
@@ -29,14 +30,24 @@ function AddLipstickForm( {onAdd} ) {
         headers: {"Content-Type": "application/json" },
         body: JSON.stringify(newLipstick),
     })
-        .then((response) => response.json())
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Request failed!");
+            }
+            return response.json();
+        })
+
         .then((data) => {
             onAdd(data);
             setName("");
             setShade("");
             setPrice("");
             setBrandId("");
-        });
+            setError("");
+        })
+        .catch(() => {
+            setError ("Couldn't add that lipstick. Check every field is filled in and try again.")
+        })
   }
 
     return (
@@ -75,6 +86,7 @@ function AddLipstickForm( {onAdd} ) {
                     </option>
                 ))}
             </select>
+            {error && <p role="alert">{error}</p>}
             <button type="submit">Add lipstick</button>
             <p>Adding: {name} in {shade}, with price {price} and brand {brandId} </p>
         </form>
