@@ -1,20 +1,6 @@
 import { useState, useEffect } from "react";
-
-function LipstickCard( {name, shade, brand, price}) {
-  const [count, setCount] = useState(0);
-
-  return(
-    <div>
-      <h2> {brand} </h2>
-      <p> {name} </p>
-      <p> {shade} </p>
-      <p> £{price.toFixed(2)} </p>
-      <button onClick={() => setCount(count + 1)}>
-        Worn {count} times
-      </button>
-    </div>
-  )
-}
+import LipstickCard from "./LipstickCard";
+import AddLipstickForm from "./AddLipstickForm";
 
 function App() {
   const [products, setProducts] = useState([]);
@@ -24,12 +10,17 @@ function App() {
     .then((data) => setProducts(data));
   }, []);
 
+  function handleAdd(newLipstick) {
+    setProducts([...products, newLipstick]);
+  }
+
   return(
     <div>
       <h1>Glow Shelf</h1>
       {products.map((item) => (
         <LipstickCard key={item.id} brand={item.brand} name={item.name} shade={item.shade} price={item.price} />
       ))}
+      <AddLipstickForm onAdd={handleAdd} />
     </div>
   )
 }
