@@ -1,8 +1,10 @@
-function LipstickCard( {name, shade}) {
+function LipstickCard( {name, shade, brand, price}) {
   return(
     <div>
-      <h2> {name} </h2>
+      <h2> {brand} </h2>
+      <p> {name} </p>
       <p> {shade} </p>
+      <p> £{price} </p>
     </div>
   )
 }
@@ -19,7 +21,7 @@ function App() {
     <div>
       <h1>Glow Shelf</h1>
       {lipsticks.map((item) => (
-        <LipstickCard key={item.id} name={item.name} shade={item.shade} />
+        <LipstickCard key={item.id} brand={item.brand} name={item.name} shade={item.shade} price={item.price} />
       ))}
     </div>
   )
