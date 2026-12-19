@@ -128,7 +128,7 @@ def delete_product(product_id: int):
             {"id": product_id},
         )
         result = connection.execute(
-            text("DELETE FROM products WHERE id - :id"),
+            text("DELETE FROM products WHERE id = :id"),
             {"id": product_id},
         )
 

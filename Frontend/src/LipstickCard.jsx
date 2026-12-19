@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function LipstickCard( {name, shade, brand, price}) {
+function LipstickCard( { id, name, shade, brand, price, onDelete }) {
   const [count, setCount] = useState(0);
 
   return(
@@ -11,6 +11,9 @@ function LipstickCard( {name, shade, brand, price}) {
       <p> £{price.toFixed(2)} </p>
       <button onClick={() => setCount(count + 1)}>
         Worn {count} times
+      </button>
+      <button onClick={() => onDelete(id)}>
+        Delete
       </button>
     </div>
   )
