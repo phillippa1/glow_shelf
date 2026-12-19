@@ -4,6 +4,10 @@ import AddLipstickForm from "./AddLipstickForm";
 
 function App() {
   const [products, setProducts] = useState([]);
+  const [selectedBrand, setSelectedBrand] = useState("");
+  const brandNames = [...new Set(products.map((item) => item.brand))].sort();
+  const shownProducts = products.filter(
+                    (item) => selectedBrand === "" || item.brand === selectedBrand);
   useEffect(() => {
     fetch("http://localhost:8000/products")
     .then((response) => response.json())
@@ -27,7 +31,20 @@ function App() {
   return(
     <div>
       <h1>Glow Shelf</h1>
-      {products.map((item) => (
+      <label htmlFor="brand-filter">Show</label>
+      <select
+          id="brand-filter"
+          value={selectedBrand}
+          onChange={(event) => setSelectedBrand(event.target.value)}
+      >
+          <option value="">All Brands</option>
+          {brandNames.map((name) => (
+              <option key={name} value={name}>
+                  {name}
+              </option>
+          ))}
+      </select>
+      {shownProducts.map((item) => (
         <LipstickCard key={item.id} id={item.id} brand={item.brand} name={item.name} shade={item.shade} price={item.price} onDelete={handleDelete} />
       ))}
       <AddLipstickForm onAdd={handleAdd} />
