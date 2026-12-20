@@ -29,25 +29,29 @@ function App() {
   }
 
   return(
-    <div>
-      <h1 className="text-4xl font-bold text-pink-400">Glow Shelf</h1>
-      <label htmlFor="brand-filter">Show</label>
-      <select
-          id="brand-filter"
-          value={selectedBrand}
-          onChange={(event) => setSelectedBrand(event.target.value)}
-      >
-          <option value="">All Brands</option>
-          {brandNames.map((name) => (
-              <option key={name} value={name}>
-                  {name}
-              </option>
+    <div className="min-h-screen bg-pink-50 px-4 py-10">
+      <div className="mx-auto max-w-4xl">
+        <h1 className="text-4xl font-bold text-pink-400">Glow Shelf</h1>
+        <label htmlFor="brand-filter">Show</label>
+        <select
+            id="brand-filter"
+            value={selectedBrand}
+            onChange={(event) => setSelectedBrand(event.target.value)}
+        >
+            <option value="">All Brands</option>
+            {brandNames.map((name) => (
+                <option key={name} value={name}>
+                    {name}
+                </option>
+            ))}
+        </select>
+        <div className="mt-6 grid-cols-1 gap-4 sm:grid-cols-3">
+          {shownProducts.map((item) => (
+            <LipstickCard key={item.id} id={item.id} brand={item.brand} name={item.name} shade={item.shade} price={item.price} onDelete={handleDelete} />
           ))}
-      </select>
-      {shownProducts.map((item) => (
-        <LipstickCard key={item.id} id={item.id} brand={item.brand} name={item.name} shade={item.shade} price={item.price} onDelete={handleDelete} />
-      ))}
-      <AddLipstickForm onAdd={handleAdd} />
+        </div>
+        <AddLipstickForm onAdd={handleAdd} />
+      </div>
     </div>
   )
 }
