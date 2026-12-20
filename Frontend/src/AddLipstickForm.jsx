@@ -61,17 +61,17 @@ function AddLipstickForm( {onAdd} ) {
                             id="name"
                             value={name}
                             onChange={(event) => setName(event.target.value)}
-                            className="mt-1 w-full rounded-lg border border-pink-200 px-3 py-2 focus-outline-2 focus:outline-pink-600"
+                            className="mt-1 w-full rounded-lg border border-pink-200 px-3 py-2 focus:outline-2 focus:outline-pink-600"
                         />
                     </div>
 
                     <div>
-                        <label htmlFor="shade" className="block text-sm font-medium text-grey-800">Shade</label>
+                        <label htmlFor="shade" className="block text-sm font-medium text-gray-800">Shade</label>
                         <input
                             id="shade"
                             value={shade}
                             onChange={(event) => setShade(event.target.value)}
-                            className="mt-1 w-full rounded-lg border border-pink-200 px-3 py-2 focus:outline-pink-600"
+                            className="mt-1 w-full rounded-lg border border-pink-200 px-3 py-2 focus:ouline-2 focus:outline-pink-600"
                         />
                     </div>
                 
@@ -89,7 +89,7 @@ function AddLipstickForm( {onAdd} ) {
                 </div>
 
                 <div>
-                    <label htmlFor="brand" className="block text-sm font-medium texxt-gray-800">Brand</label>
+                    <label htmlFor="brand" className="block text-sm font-medium text-gray-800">Brand</label>
                     <select
                         className="mt-1 w-full rounded-lg border border-pink-200 bg-white px-3 py-2 focus:outline-2 focus:outline-pink-600"
                         id="brand"
