@@ -25,20 +25,20 @@ jobs:
       PGPASSWORD: postgres
 
     steps:
-      -uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      -uses: actions/setup-python@v5
-       with:
-        python-version: "3.12"
-      
-      -name: Install dependencies
-       run: pip install -r Backend/requirements.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      -name: Create tables and sample DATABASE_URL
-       run: |
-        psql -h localhost -U postgres -d glowshelf -f Database/schema.sql
-        psql -h localhost -U postgres -d glowshelf -f Database/schema.sql
-      
-      -name: Run tests
-       working-directory: Backend
-       run: pytest
+      - name: Install dependencies
+        run: pip install -r Backend/requirements.txt
+
+      - name: Create tables and sample data
+        run: |
+          psql -h localhost -U postgres -d glowshelf -f Database/schema.sql
+          psql -h localhost -U postgres -d glowshelf -f Database/seed.sql
+
+      - name: Run tests
+        working-directory: Backend
+        run: pytest
