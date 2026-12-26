@@ -1,0 +1,44 @@
+name: Backend tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: glowshelf
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/glowshelf
+      PGPASSWORD: postgres
+
+    steps:
+      -uses: actions/checkout@v4
+
+      -uses: actions/setup-python@v5
+       with:
+        python-version: "3.12"
+      
+      -name: Install dependencies
+       run: pip install -r Backend/requirements.txt
+
+      -name: Create tables and sample DATABASE_URL
+       run: |
+        psql -h localhost -U postgres -d glowshelf -f Database/schema.sql
+        psql -h localhost -U postgres -d glowshelf -f Database/schema.sql
+      
+      -name: Run tests
+       working-directory: Backend
+       run: pytest
